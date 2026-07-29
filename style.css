@@ -1,0 +1,220 @@
+/* Paleta de Cores: Azul Marinho, Cinza Espacial e Aço */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #e9ecef; /* Cinza claro de fundo */
+    color: #212529;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    width: 320px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    border-top: 8px solid;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Estilo VIP: Azul Marinho Profundo */
+.jato { 
+    border-color: #1b263b; 
+} 
+
+/* Estilo Carga: Cinza Chumbo/Industrial */
+.carga { 
+    border-color: #415a77; 
+} 
+
+.info {
+    text-align: left;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 3px solid #dee2e6;
+}
+
+.controles button {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    background-color: #0d47a1; /* Azul corporativo */
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.controles button:hover { 
+    background-color: #1565c0; 
+}
+
+/* Botão da Torre: Tom de Alerta Sóbrio (Laranja Queimado ou Azul Escuro) */
+.btn-torre { 
+    background-color: #334155 !important; /* Azul Ardosia Escuro */
+}
+
+.btn-torre:hover {
+    background-color: #1e293b !important;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    background-color: #fff;
+}
+
+input:focus {
+    outline: 2px solid #0d47a1;
+}
+
+/* Log de Mensagens: Estilo Terminal Moderno */
+#log-mensagens {
+    margin-top: 30px;
+    padding: 20px;
+    background: #1e293b; /* Fundo azul quase preto */
+    color: #94a3b8;    /* Texto acinzentado */
+    border-radius: 8px;
+    display: inline-block;
+    min-width: 500px;
+    font-family: 'Courier New', Courier, monospace;
+    border: 1px solid #334155;
+    text-align: left;
+}
+
+#log-mensagens span {
+    color: #38bdf8; /* Azul claro para destacar comandos */
+}
+/* ÁREAS DO GRID */
+    header { grid-area: header; text-align: left; border-bottom: 2px solid #1e3a8a; padding-bottom: 10px; }
+    aside { grid-area: sidebar; display: flex; flex-direction: column; gap: 20px; }
+    main { grid-area: main; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    footer { grid-area: footer; }
+
+    h1 {
+        color: #38bdf8;
+        font-size: 1.8em;
+        margin: 0;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    /* ESTILO DOS CARDS TÁTICOS */
+    .card {
+        background: #1e293b;
+        border-radius: 8px; 
+        padding: 18px;          
+        border: 1px solid #334155;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .card-header {
+        border-bottom: 1px solid #334155;
+        margin-bottom: 15px;
+        padding-bottom: 5px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .card-header h2 {
+        font-size: 1.1em;
+        margin: 0;
+        color: #f8fafc;
+        text-transform: uppercase;
+    }
+
+    /* CORES DE STATUS */
+    .status-tag {
+        font-size: 0.7em;
+        padding: 4px 8px;
+        border-radius: 4px;
+        background: #0ea5e9;
+        color: white;
+    }
+
+    .info {
+        background: #0f172a;
+        padding: 12px;
+        border-radius: 6px;
+        margin-bottom: 15px;
+        font-size: 0.9em;
+    }
+
+    .info p { margin: 5px 0; color: #94a3b8; }
+    .info span { color: #38bdf8; font-weight: bold; }
+
+    /* BOTÕES ESTILO INSTRUMENTAL */
+    .controles button {
+        width: 100%;
+        padding: 10px;
+        margin: 4px 0;
+        cursor: pointer;
+        border: none;
+        border-radius: 4px; 
+        background: #334155;
+        color: #f8fafc;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 10px;
+        transition: 0.2s;
+    }
+
+    .controles button:hover { background: #475569; border-left: 4px solid #38bdf8; }
+    
+    .btn-acao { background: #1e40af !important; } /* Azul Forte */
+    .btn-seguro { background: #059669 !important; } /* Verde Militar */
+
+    input {
+        width: calc(100% - 20px);
+        padding: 8px;
+        margin-bottom: 10px;
+        border: 1px solid #334155;
+        border-radius: 4px;
+        background: #0f172a;
+        color: #38bdf8;
+        outline: none;
+    }
+
+    /* TERMINAL DE COMUNICAÇÃO */
+    #log-mensagens {
+        background: #020617;
+        color: #10b981;
+        padding: 15px;
+        border: 1px solid #1e3a8a;
+        border-radius: 8px;
+        font-family: 'Courier New', monospace;
+        font-size: 0.85em;
+        height: 80px;
+        overflow-y: auto;
+        border-left: 5px solid #1e40af;
+    }
+
+    /* SCROLLBAR ESTILO TECH */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+</style>
