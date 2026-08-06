@@ -111,3 +111,45 @@ console.log("Voos Atrasados:", codigosAtrasados);
 const totalPassageiros = frotaAtiva.reduce((acumulador, v) => acumulador + v.passageiros, 0);
 console.log("Total de Passageiros voando:", totalPassageiros);
 });
+
+class Voo {
+    constructor(codigo, origem) {
+        this.codigo = codigo;
+        this.origem = origem;
+        this.status = "No Solo";
+    }
+
+    decolar() {
+        this.status = "Em Voo";
+        console.log(`🛫 O voo ${this.codigo} acabou de decolar de ${this.origem}!`);
+    }
+}
+
+console.log("=== SALVANDO O VOO NO DISCO ===");
+// 1. Criando um Voo completo
+let vooOriginal = new Voo("G3-777", "Curitiba");
+console.log("Teste antes de salvar:");
+vooOriginal.decolar(); // Funciona!
+
+// Salvando no LocalStorage
+localStorage.setItem("meuLogbook", JSON.stringify(vooOriginal));
+console.log("Voo salvo com sucesso no LocalStorage!");
+
+
+console.log("\n=== LENDO O VOO NO DIA SEGUINTE ===");
+// 2. Lendo do disco (retorna apenas um objeto de dados "seco")
+let dadosDoDisco = localStorage.getItem("meuLogbook");
+let vooRecuperado = JSON.parse(dadosDoDisco);
+
+console.log("Dados crus recuperados do disco:", vooRecuperado);
+
+// 3. RE-HIDRATAÇÃO (A CURA DO ERRO!)
+// Criamos uma nova instância da classe Voo usando a "planta" original:
+let vooHidratado = new Voo(vooRecuperado.codigo, vooRecuperado.origem);
+
+// Restauramos outros atributos que podiam estar salvos
+vooHidratado.status = vooRecuperado.status;
+
+// 4. AGORA SIM! O objeto está "vivo" novamente com seus métodos
+console.log("Tentando decolar o voo re-hidratado...");
+vooHidratado.decolar(); // Sucesso! 🛫
